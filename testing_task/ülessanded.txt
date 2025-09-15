@@ -1,0 +1,29 @@
+Testülesanded (kirjelda testid; lahendusi ära lisa)
+
+1) Sisselogimine õnnestub vaikekasutajaga (admin/salasona) ja suunab avalehele.
+2) Sisselogimine ebaõnnestub vale parooliga, kuvatakse veateade.
+3) Ligipääs avalehele ilma sisselogimiseta suunab /login lehele.
+4) Väljalogimise POST päring tühjendab sessiooni ja suunab /login lehele.
+5) Avalehe vorm „Saada” salvestab sisestatud teksti faili ja kuvab kinnituseteate.
+6) Tühja sisestuse saatmine annab veateate ja midagi ei salvestata.
+7) „Näita aega” nupp kuvab kinnituseteate praeguse ajaga (vorming olemasolev).
+8) „Juhuarv” nupp kuvab arvu vahemikus 1..1000 (kontrolli vahemikku).
+9) „Puhasta fail” tühjendab andmefaili (pärast käsku on fail tühi).
+10) „Laadi fail” tagastab allalaadimise vastusega ja õige MIME tüübiga.
+11) „Viimased 5 rida” kuvab kuni 5 viimast salvestatud rida (õige järjekord).
+12) „Viimase teksti pikkus” näitab viimati saadetud teksti tähemärkide arvu.
+13) „Pööra viimane tekst” kuvab viimati saadetud teksti pööratud kujul.
+14) „SHA-256 viimasest” kuvab viimase teksti SHA-256 heksaräsi (64 heksasümbolit).
+15) „Lülita tume režiim” vahetab stiiliklassi (body saab/kaotab klassi „tume”).
+16) „Kuva kasutaja info” näitab kasutajanime ja IP aadressi teates.
+17) Mitme järjestikuse „Saada” järel „Viimase teksti pikkus” arvestab kõige viimast.
+18) „Viimased 5 rida” näitab vähem kui 5 rida, kui kirjeid ongi vähem.
+19) Faili puudumisel (kustutatud enne testi) rakendus loob faili ja jätkab tööga.
+20) Andmefaili kodeering on UTF-8 ning salvestub mitteladina märkidega tekst korrektselt.
+21) Sessioonita „Laadi fail” päring suunatakse sisselogimisele (autentimise kontroll).
+22) Avalehe GET vastus sisaldab kõigi 10 nupu vorme/elemente (ID või teksti alusel).
+23) Sisselogimise järel on sessioonimuutuja „on_sisse_logitud” tõeväärtuslik.
+24) Vale „tegevus” väärtus tekitab veateate „Tundmatu tegevus.” ja ei muuda faili.
+25) CSRF puudumisel (testrežiim) POST päringud töötavad, prod-režiimis mitte (konfig kontroll).
+
+

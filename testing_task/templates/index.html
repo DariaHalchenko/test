@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="et">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Avaleht</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", sans-serif; margin: 0; padding: 0; background: #f6f7f9; }
+      header { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; background: #111827; color: #fff; }
+      main { max-width: 720px; margin: 6vh auto; background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+      h1 { margin: 0 0 12px; font-size: 1.6rem; }
+      form { display: grid; gap: 12px; margin-top: 12px; }
+      input[type="text"] { padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem; }
+      button { padding: 10px 14px; background: #111827; color: #fff; border: 0; border-radius: 8px; cursor: pointer; font-weight: 600; }
+      .teade { padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; font-size: 0.95rem; }
+      .teade.viga { background: #fee2e2; color: #991b1b; }
+      .teade.kinnitus { background: #dcfce7; color: #14532d; }
+      .teade.hoiatus { background: #fef3c7; color: #92400e; }
+      .vormirida { display: flex; gap: 8px; }
+      .nupud { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin-top: 16px; }
+      .tume body, body.tume { background: #0b0f19; }
+      body.tume main { background: #0f172a; color: #e5e7eb; }
+      body.tume input[type="text"] { background: #0b1220; color: #e5e7eb; border-color: #334155; }
+      body.tume button { background: #334155; }
+    </style>
+  </head>
+  <body class="{% if tume %}tume{% endif %}">
+    <header>
+      <div><strong>Lihtne sisestus</strong></div>
+      <form method="post" action="{{ url_for('valjalogimine') }}">
+        <button type="submit">Logi välja</button>
+      </form>
+    </header>
+
+    <main>
+      <h1>Sisestus ja saatmine</h1>
+
+      {% with teated = get_flashed_messages(with_categories=true) %}
+        {% if teated %}
+          {% for kategooria, sisu in teated %}
+            <div class="teade {{ kategooria }}">{{ sisu }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="post" action="{{ url_for('avaleht') }}">
+        <div class="vormirida">
+          <input name="sisu" type="text" placeholder="Sisesta tekst siia" required />
+          <button type="submit">Saada</button>
+        </div>
+      </form>
+
+      <form method="post" action="{{ url_for('avaleht') }}" class="nupud">
+        <input type="hidden" name="tegevus" value="aeg" />
+        <button type="submit">Näita aega</button>
+      </form>
+
+      <form method="post" action="{{ url_for('avaleht') }}" class="nupud">
+        <input type="hidden" name="tegevus" value="juhuarv" />
+        <button type="submit">Juhuarv</button>
+      </form>
+
+      <form method="post" action="{{ url_for('avaleht') }}" class="nupud">
+        <input type="hidden" name="tegevus" value="puhasta" />
+        <button type="submit">Puhasta fail</button>
+      </form>
+
+      <form method="post" action="{{ url_for('avaleht') }}" class="nupud">
+        <input type="hidden" name="tegevus" value="laadi" />
+        <button type="submit">Laadi fail</button>
+      </form>
+
+      <form method="post" action="{{ url_for('avaleht') }}" class="nupud">
+        <input type="hidden" name="tegevus" value="viimased5" />
+        <button type="submit">Viimased 5 rida</button>
+      </form>
+
+      <form method="post" action="{{ url_for('avaleht') }}" class="nupud">
+        <input type="hidden" name="tegevus" value="pikkus" />
+        <button type="submit">Viimase teksti pikkus</button>
+      </form>
+
+      <form method="post" action="{{ url_for('avaleht') }}" class="nupud">
+        <input type="hidden" name="tegevus" value="poorap" />
+        <button type="submit">Pööra viimane tekst</button>
+      </form>
+
+      <form method="post" action="{{ url_for('avaleht') }}" class="nupud">
+        <input type="hidden" name="tegevus" value="sha256" />
+        <button type="submit">SHA-256 viimasest</button>
+      </form>
+
+      <form method="post" action="{{ url_for('avaleht') }}" class="nupud">
+        <input type="hidden" name="tegevus" value="tume" />
+        <button type="submit">Lülita tume režiim</button>
+      </form>
+
+      <form method="post" action="{{ url_for('avaleht') }}" class="nupud">
+        <input type="hidden" name="tegevus" value="kasutaja" />
+        <button type="submit">Kuva kasutaja info</button>
+      </form>
+    </main>
+  </body>
+  </html>
+
+

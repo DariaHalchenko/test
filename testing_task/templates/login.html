@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="et">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sisselogimine</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", sans-serif; margin: 0; padding: 0; background: #f6f7f9; }
+      .karp { max-width: 420px; margin: 10vh auto; background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+      h1 { margin: 0 0 8px; font-size: 1.5rem; }
+      p.alapealkiri { margin-top: 0; color: #6b7280; }
+      form { display: grid; gap: 12px; margin-top: 16px; }
+      label { font-weight: 600; font-size: 0.95rem; }
+      input { padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem; }
+      button { padding: 10px 14px; background: #111827; color: #fff; border: 0; border-radius: 8px; cursor: pointer; font-weight: 600; }
+      .teade { padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; font-size: 0.95rem; }
+      .teade.viga { background: #fee2e2; color: #991b1b; }
+      .teade.kinnitus { background: #dcfce7; color: #14532d; }
+      .teade.hoiatus { background: #fef3c7; color: #92400e; }
+    </style>
+  </head>
+  <body>
+    <div class="karp">
+      <h1>Logi sisse</h1>
+      <p class="alapealkiri">Kasuta vaikekontosid: <strong>admin</strong> / <strong>salasona</strong></p>
+
+      {% with teated = get_flashed_messages(with_categories=true) %}
+        {% if teated %}
+          {% for kategooria, sisu in teated %}
+            <div class="teade {{ kategooria }}">{{ sisu }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="post" action="{{ url_for('sisselogimine') }}">
+        <div>
+          <label for="kasutajanimi">Kasutajanimi</label>
+          <input id="kasutajanimi" name="kasutajanimi" type="text" required />
+        </div>
+        <div>
+          <label for="parool">Parool</label>
+          <input id="parool" name="parool" type="password" required />
+        </div>
+        <div>
+          <button type="submit">Sisene</button>
+        </div>
+      </form>
+    </div>
+  </body>
+  </html>
+
+

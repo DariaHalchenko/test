@@ -1,0 +1,112 @@
+Juhend: projekti käivitamine, testid ja uute testide lisamine
+
+1) Repo allalaadimine GitHubist
+
+   # Asenda <URL> oma repo aadressiga
+   git clone <URL>
+   cd <kataloog_nimi>
+
+
+2) Eeldused
+
+   - Python 3.10+ (sobib ka 3.9, kuid soovitame 3.10+)
+   - macOS/Linux käskude jaoks on eeldatud bash/zsh kest; Windowsis kasuta PowerShelli analooge
+
+
+3) Virtuaalkeskkond ja sõltuvused
+
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+
+   # (Valikuline) uuenda pip
+   python -m pip install --upgrade pip
+
+
+4) Konfigureerimine (valikuline)
+
+   # Võid hoida vaikeväärtusi või seada enda omad
+   export FLASK_SECRET_KEY="muu-saladus"
+   export APP_USERNAME="admin"
+   export APP_PASSWORD="salasona"
+   export DATA_FILE_PATH="$(pwd)/andmed.txt"
+
+
+5) Rakenduse käivitamine
+
+   python app.py
+   # Ava brauseris: http://127.0.0.1:5000/login
+   # Vaikekonto: kasutajanimi admin, parool salasona
+
+
+6) Testide käivitamine
+
+   # Veendu, et virtuaalkeskkond on aktiivne (source .venv/bin/activate)
+   pytest -q
+
+
+7) Uute testide kirjutamine
+
+   - Testid asuvad kaustas tests/
+   - Loo uus fail nimega tests/test_mingi_asi.py
+   - Kasuta Flaski testiklienti. Näide:
+
+   -------------------------
+   import os
+   import sys
+   import pathlib
+   import importlib.util
+   import pytest
+
+   @pytest.fixture()
+   def klient():
+       # (Soovi korral) suuna andmefail ajutisele rajale
+       os.environ["DATA_FILE_PATH"] = str(pathlib.Path("andmed_test.txt").resolve())
+
+       # Lae app.py otse raja järgi, et import alati töötaks
+       juur = pathlib.Path(__file__).resolve().parents[1]
+       app_py = juur / "app.py"
+       spec = importlib.util.spec_from_file_location("app", str(app_py))
+       moodul = importlib.util.module_from_spec(spec)
+       sys.modules["app"] = moodul
+       assert spec and spec.loader
+       spec.loader.exec_module(moodul)
+
+       rakendus = getattr(moodul, "rakendus")
+       rakendus.config.update({"TESTING": True, "SECRET_KEY": "test-saladus"})
+       with rakendus.test_client() as c:
+           yield c
+
+   def test_naide(klient):
+       # Logi sisse
+       r = klient.post("/login", data={"kasutajanimi": "admin", "parool": "salasona"}, follow_redirects=True)
+       assert r.status_code == 200
+       assert "Sisselogimine" in r.get_data(as_text=True)
+   -------------------------
+
+   Soovitused:
+   - Iga test olgu sõltumatu (ära eelda eelmiste testide kõrvalmõjusid)
+   - Kasuta fixture'id (nt klient) seadistuse korduskasutamiseks
+   - Kontrolli nii staatust (status_code) kui ka lehekülje sisu (get_data)
+
+
+8) Levinud probleemid
+
+   - ModuleNotFoundError: No module named 'app'
+     Lahendus: testi sees lae app.py otse faili asukohast (nagu näites) või
+     käivita pytest projektijuurkataloogist.
+
+   - Lubade probleem andmefailiga
+     Lahendus: määra DATA_FILE_PATH keskkonnamuutuja kirjutatava asukoha peale.
+
+
+9) Projekti struktuur (oluline)
+
+   app.py                 # Flaski rakendus
+   templates/             # HTML mallid (login.html, index.html)
+   tests/                 # Pytest testid
+   requirements.txt       # Sõltuvused
+   andmed.txt             # Salvestatud kirjed (tekitatakse jooksvalt)
+   juhend.txt             # See juhend
+
+
